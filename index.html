@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>GASTRONOMÍA DE COLOMBIA</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/estilos.css">
+
+    <!-- 👇 CAMBIO IMPORTANTE -->
+    <link rel="stylesheet" href="estilos.css">
 
     <style>
 
@@ -95,8 +98,9 @@
 
                 <button class="anterior" onclick="anterior()">❮</button>
 
+                <!-- 👇 CAMBIO IMPORTANTE -->
                 <img id="slider-img"
-                     src="images/gastronomia.png"
+                     src="gastronomia.png"
                      alt="Representación de la gastronomía colombiana">
 
                 <button class="siguiente" onclick="siguiente()">❯</button>
@@ -156,11 +160,12 @@
         menu.classList.toggle("active");
     });
 
+    /* 👇 CAMBIO IMPORTANTE */
     const imagenes = [
-        "images/gastronomia.png",
-        "images/ajiaco.jpeg",
-        "images/Bandeja Paisa.jpg",
-        "images/Sancocho.jpg"
+        "gastronomia.png",
+        "ajiaco.jpeg",
+        "Bandeja Paisa.jpg",
+        "Sancocho.jpg"
     ];
 
     let posicion = 0;
@@ -202,7 +207,7 @@
     }
 
     else if (hora < 18) {
-        mensaje.innerHTML = "🌤️ Buenas tardes, Conoce la Gastronomía Colombiana";
+        mensaje.innerHTML = "🌤️ Buenas tardes, conoce la Gastronomía Colombiana";
     }
 
     else {
@@ -212,4 +217,5 @@
 </script>
 
 </body>
+
 </html>
