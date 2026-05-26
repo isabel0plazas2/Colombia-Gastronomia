@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GASTRONOMÍA DE COLOMBIA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <style>
+
+        .slider {
+            text-align: center;
+            position: relative;
+        }
+
+        .slider img {
+            width: 300px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 20px;
+            transition: 1s;
+        }
+
+        .slider button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 18px;
+        }
+
+        .anterior {
+            left: 10px;
+        }
+
+        .siguiente {
+            right: 10px;
+        }
+
+        .mensaje {
+            text-align: center;
+            background-color: white;
+            color: #da0315;
+            padding: 12px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="top">
+    <h1>GASTRONOMÍA DE COLOMBIA</h1>
+</header>
+
+<nav class="menu">
+
+    <div class="menu-toggle">☰</div>
+
+    <div class="menu-links">
+        <a href="index.html">HISTORIA</a>
+        <a href="platos tipicos.html">PLATOS TIPICOS</a>
+        <a href="ubicacion.html">UBICACIÓN</a>
+    </div>
+
+</nav>
+
+<div class="mensaje" id="mensaje"></div>
+
+<main>
+
+<section class="contenedor">
+
+    <div class="texto">
+        <h2>GASTRONOMÍA<br>COLOMBIA</h2>
+        <button>NUESTRO PAÍS</button>
+    </div>
+
+    <div class="imagen">
+
+        <div class="card">
+
+            <div class="slider">
+
+                <button class="anterior" onclick="anterior()">❮</button>
+
+                <img id="slider-img"
+                     src="images/gastronomia.png"
+                     alt="Representación de la gastronomía colombiana">
+
+                <button class="siguiente" onclick="siguiente()">❯</button>
+
+            </div>
+
+            <figure>
+
+                <figcaption>
+
+                    <p>
+                        La historia de la gastronomía colombiana es el resultado de un mestizaje cultural que fusiona las tradiciones de los pueblos indígenas, la influencia española durante la colonia y el legado de las comunidades africanas.
+                    </p>
+
+                    <p style="text-align: center; font-weight: bold;">
+                        Etapas clave de su evolución
+                    </p>
+
+                    <p>
+                        <strong>Época Precolombina:</strong> Uso de maíz, yuca, papa y frutas tropicales.
+                    </p>
+
+                    <p>
+                        <strong>Influencia Española:</strong> Introducción del arroz, trigo y carnes.
+                    </p>
+
+                    <p>
+                        <strong>Legado Africano:</strong> Uso del coco y plátano en la cocina.
+                    </p>
+
+                    <p>
+                        <strong>Era Contemporánea:</strong> Fusión de tradición e innovación.
+                    </p>
+
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+    <p>GASTRONOMÍA COLOMBIA</p>
+</footer>
+
+<script>
+
+    const toggle = document.querySelector(".menu-toggle");
+    const menu = document.querySelector(".menu-links");
+
+    toggle.addEventListener("click", () => {
+        menu.classList.toggle("active");
+    });
+
+    const imagenes = [
+        "images/gastronomia.png",
+        "images/ajiaco.jpeg",
+        "images/Bandeja Paisa.jpg",
+        "images/Sancocho.jpg"
+    ];
+
+    let posicion = 0;
+
+    const slider = document.getElementById("slider-img");
+
+    function mostrarImagen() {
+        slider.src = imagenes[posicion];
+    }
+
+    function siguiente() {
+        posicion++;
+
+        if (posicion >= imagenes.length) {
+            posicion = 0;
+        }
+
+        mostrarImagen();
+    }
+
+    function anterior() {
+        posicion--;
+
+        if (posicion < 0) {
+            posicion = imagenes.length - 1;
+        }
+
+        mostrarImagen();
+    }
+
+    setInterval(siguiente, 3000);
+
+    const mensaje = document.getElementById("mensaje");
+
+    const hora = new Date().getHours();
+
+    if (hora < 12) {
+        mensaje.innerHTML = "☀️ Buenos días, bienvenido a la Gastronomía Colombiana";
+    }
+
+    else if (hora < 18) {
+        mensaje.innerHTML = "🌤️ Buenas tardes, Conoce la Gastronomía Colombiana";
+    }
+
+    else {
+        mensaje.innerHTML = "🌙 Buenas noches, conoce la Gastronomía Colombiana";
+    }
+
+</script>
+
+</body>
+</html>

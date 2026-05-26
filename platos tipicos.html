@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platos Típicos Colombia</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<header class="top">
+    <h1>GASTRONOMÍA COLOMBIA</h1>
+</header>
+
+<nav class="menu">
+
+    <div class="menu-toggle">☰</div>
+
+    <div class="menu-links">
+        <a href="index.html">HISTORIA</a>
+        <a href="platos tipicos.html">PLATOS TÍPICOS</a>
+        <a href="ubicacion.html">UBICACIÓN</a>
+    </div>
+
+</nav>
+
+<div class="mensaje" id="mensaje"></div>
+
+<main>
+
+<section class="productos">
+
+    <h2>NUESTRA GASTRONOMÍA</h2>
+
+    <div class="grid">
+
+        <div class="producto">
+            <img src="images/ajiaco.jpeg">
+            <h3>Ajiaco</h3>
+            <p>Sopa con papa, pollo, mazorca y alcaparras.</p>
+        </div>
+
+        <div class="producto">
+            <img src="images/Sancocho.jpg">
+            <h3>Sancocho</h3>
+            <p>Sopa tradicional con diferentes carnes.</p>
+        </div>
+
+        <div class="producto">
+            <img src="images/Mote de queso.jpg">
+            <h3>Mote de Queso</h3>
+            <p>Plato costeño con ñame y queso.</p>
+        </div>
+
+        <div class="producto">
+            <img src="images/Ajiaco con pollo.jpeg">
+            <h3>Ajiaco con pollo</h3>
+            <p>Representativo de la región andina.</p>
+        </div>
+
+        <div class="producto">
+            <img src="images/Caldo de Pollo.jpg">
+            <h3>Caldo de pollo</h3>
+            <p>Muy consumido como remedio casero.</p>
+        </div>
+
+        <div class="producto">
+            <img src="images/Sopa de mondongo.jpg">
+            <h3>Sopa de mondongo</h3>
+            <p>Con callos, papa y verduras.</p>
+        </div>
+
+        <div class="producto">
+            <img src="images/Bandeja Paisa.jpg">
+            <h3>Bandeja Paisa</h3>
+            <p>Arroz, frijoles, carne y chicharrón.</p>
+        </div>
+
+        <div class="producto">
+            <img src="images/Pescado Frito.jpg">
+            <h3>Pescado Frito</h3>
+            <p>Con arroz, ensalada y plátano.</p>
+        </div>
+
+        <div class="producto">
+            <img src="images/Lechona.jpg">
+            <h3>Lechona</h3>
+            <p>Cerdo relleno típico del Tolima.</p>
+        </div>
+
+        <div class="producto">
+            <img src="images/La arepa.jpg">
+            <h3>Arepa</h3>
+            <p>Hecha a base de maíz.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<div class="cinta">
+    <div class="cinta-track">
+        <span>Colombia, un país lleno de variedad ✨</span>
+        <span>Colombia, un país lleno de variedad ✨</span>
+        <span>Colombia, un país lleno de variedad ✨</span>
+        <span>Colombia, un país lleno de variedad ✨</span>
+        <span>Colombia, un país lleno de variedad ✨</span>
+        <span>Colombia, un país lleno de variedad ✨</span>
+    </div>
+</div>
+
+<div class="gif">
+    <img src="images/animacion.gif">
+</div>
+
+</main>
+
+<footer class="footer">
+    <p>GASTRONOMÍA COLOMBIA</p>
+</footer>
+
+<script>
+
+    const toggle = document.querySelector(".menu-toggle");
+    const menu = document.querySelector(".menu-links");
+
+    toggle.addEventListener("click", () => {
+        menu.classList.toggle("active");
+    });
+
+    const mensaje = document.getElementById("mensaje");
+
+    const hora = new Date().getHours();
+
+    if (hora < 12) {
+        mensaje.innerHTML = "☀️ Buenos días, disfruta los sabores de Colombia";
+    }
+
+    else if (hora < 18) {
+        mensaje.innerHTML = "🌤️ Colombia tiene una gastronomía llena de tradición y sabor";
+    }
+
+    else {
+        mensaje.innerHTML = "🌙 Buenas noches, conoce la riqueza gastronómica de Colombia";
+    }
+
+</script>
+
+</body>
+</html>

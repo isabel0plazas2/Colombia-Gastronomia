@@ -1,0 +1,289 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8d92a;
+}
+
+.top {
+    background-color: #1063e0d2;
+    text-align: center;
+    padding: 12px;
+    color: white;
+    letter-spacing: 4px;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #da0315;
+    padding: 12px;
+    border-radius: 30px;
+    width: 85%;
+    margin: 20px auto;
+    position: relative;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 25px;
+    color: white;
+    cursor: pointer;
+    position: absolute;
+    right: 20px;
+}
+
+.menu-links {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    width: 100%;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #da0315;
+    background: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background: black;
+    color: white;
+}
+
+.mensaje {
+    text-align: center;
+    background-color: white;
+    color: #da0315;
+    padding: 12px;
+    margin: 20px auto;
+    width: 80%;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 20px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+.contenedor {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.contenedor::before {
+    content: "";
+    position: absolute;
+    bottom: -150px;
+    left: 28%;
+    width: 600px;
+    height: 600px;
+    background-image: url("../images/hoja.png.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.2;
+    z-index: 0;
+}
+
+.texto,
+.imagen {
+    position: relative;
+    z-index: 2;
+}
+
+.texto h2 {
+    font-size: 70px;
+    color: #5e3131;
+    margin: 0;
+}
+
+button {
+    margin-top: 20px;
+    background-color: #1e2dfa;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.imagen {
+    text-align: center;
+}
+
+.card {
+    background-color: #eb0909;
+    padding: 10px;
+    border-radius: 25px;
+}
+
+.card img {
+    width: 300px;
+    border-radius: 20px;
+}
+
+.imagen p {
+    margin-top: 15px;
+    max-width: 300px;
+}
+
+.productos {
+    text-align: center;
+    padding: 40px;
+}
+
+.productos h2 {
+    color: #b55c7c;
+}
+
+.grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.producto {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 20px;
+    width: 200px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+.producto img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.producto h3 {
+    margin: 10px 0 5px;
+}
+
+.producto p {
+    font-size: 14px;
+}
+
+.cinta {
+    overflow: hidden;
+    background-color: #eeeb28;
+    padding: 10px 0;
+    border-radius: 20px;
+}
+
+.cinta-track {
+    display: flex;
+    width: 200%;
+    animation: mover 10s linear infinite;
+}
+
+.cinta-track span {
+    white-space: nowrap;
+    width: 50%;
+    text-align: center;
+    font-weight: bold;
+}
+
+@keyframes mover {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.gif {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.gif img {
+    width: 500px;
+}
+
+.mapa {
+    margin: 30px;
+}
+
+.footer {
+    background-color: #1305d6;
+    text-align: center;
+    padding: 10px;
+    color: white;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+
+    .menu {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .menu-links.active {
+        display: flex;
+    }
+
+    .menu a {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .contenedor {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .texto h2 {
+        font-size: 40px;
+    }
+
+    .grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .producto {
+        width: 80%;
+    }
+
+    .gif img {
+        width: 90%;
+    }
+
+    .mapa iframe {
+        height: 200px;
+    }
+
+    .cinta-track {
+        animation: mover 8s linear infinite;
+    }
+
+    .mensaje {
+        width: 90%;
+        font-size: 16px;
+    }
+}
